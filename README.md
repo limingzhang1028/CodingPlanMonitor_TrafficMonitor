@@ -48,3 +48,9 @@ GLM 2.1h 45% 3.2d 60%
 - Windows 大版本更新后，运行 `python tools\check_taskbar_parent.py` 复验任务栏嵌入是否仍然有效
 - `build\out\live_quota_check.exe` 可独立查询所有可查供应商的额度，用于排查网络或凭据问题
 - 修改源码后运行 `build.cmd` 重新构建，解析测试随构建自动执行
+
+## 常见问题
+
+- **关闭 CC Switch 后额度照常更新**：插件只读 CC Switch 的本地数据库文件，不依赖 CC Switch 进程是否运行。
+- **插件从任务栏消失**：TrafficMonitor 某次启动时若插件 DLL 没能加载（文件被占用等瞬态原因），此时再打开并保存「任务栏窗口设置」会把「API 接口额度」从显示项里移除。恢复方法：退出 TrafficMonitor，编辑 `%APPDATA%\TrafficMonitor\config.ini`，在 `[task_bar]` 的 `plugin_display_item` 值末尾追加 `,kimi_remaining_quota_v1`，再启动 TrafficMonitor；或在设置中重新勾选该显示项。
+- **任务栏窗口整体不见**：检查「任务栏窗口设置」里「在副显示器上显示任务栏窗口」的勾选与显示器序号是否被改动，保存设置对话框时这两项会按对话框当前状态写回。
